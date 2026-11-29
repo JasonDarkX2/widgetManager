@@ -4,6 +4,7 @@
  * Handles the displaying of widgets and their options
  * For more information check out: http://JasonDarkX2.com/
  */
+
 ?>
 
     <div class="pure-g">

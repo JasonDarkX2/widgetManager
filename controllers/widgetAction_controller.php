@@ -4,6 +4,8 @@
  * WidgetManager
   widget controller for the setting widgets state
  */
+
+  
 require_once dirname(dirname(__FILE__)) . '/model/WidgetSetter.php';
 
 

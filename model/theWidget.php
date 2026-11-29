@@ -5,6 +5,9 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 
 class theWidget{
 
@@ -85,27 +88,31 @@ function getWidgetClass($file) {
 }
 
 function get_type($keys) {
+    static $refreshed = false;
     $c = get_option('custom-widget');
 
-    if(empty($c)){
+    // Refresh custom-widget option once per page load if empty OR if this key isn't in it yet
+    if (!$refreshed && (empty($c) || !is_array($c) || !array_key_exists($keys, $c))) {
         $wc = new WidgetController();
-    $wc->addCustomWidgets();
-    $c = get_option('custom-widget');
+        $wc->addCustomWidgets();
+        $c = get_option('custom-widget');
+        $refreshed = true;
     }
+
     if ($c == null) {
         $c = get_option('widgetid');
     }
+
     if (preg_match("/WP_(Widget|Nav)/", $keys)) {
         $type = "Default";
-    }
-    else if(!is_array($c)){
+    } else if (!is_array($c)) {
         $type = "Plugin";
-    }
-    else if ( array_key_exists($keys, $c) == FALSE) {
+    } else if (array_key_exists($keys, $c) == FALSE) {
         $type = "Plugin";
     } else {
         $type = "Custom";
     }
+
     return $type;
 }
 

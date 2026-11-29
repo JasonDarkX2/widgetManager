@@ -3,6 +3,7 @@
 /* 
  * setting controller manages options requests for widget manager  
  */
+
 require_once dirname(dirname(__FILE__)) . '/model/settings.php';
 $settingObj = new WmSettings();
 $w = $_POST['wpdir'];

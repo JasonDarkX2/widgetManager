@@ -3,6 +3,9 @@
 /* 
  WidgetManager settings model class maintains the setting options of plugin
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 
 class WmSettings{
     public function __construct() {

@@ -4,6 +4,10 @@
  * controller for Wordpress Widget Manager
  * handles loading and unregistering  of widgets
  */
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+
 require_once plugin_dir_path(dirname(__FILE__)) . 'model/theWidget.php';
 
 class WidgetController
