@@ -28,7 +28,10 @@
         </p>
     </div>
 
-    <form id="settingsop" class="wm-full-width" method="POST" action="<?php echo plugins_url('controllers/widgetAction_controller.php', dirname(__FILE__)); ?>">
+    <form id="settingsop" class="wm-full-width" 
+    method="POST" 
+    action="<<?php echo admin_url('admin-ajax.php'); ?>">
+    <input type="hidden" name="action" value="wm_widget_action" />
         <div class="wm-controls">
             <label for="quickOp">Bulk Action:</label>
             <select name="quickOp" id="quickOp">

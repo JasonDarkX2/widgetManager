@@ -1,91 +1,83 @@
 <?php
-
 /*
  * WidgetManager
-  widget controller for the setting widgets state
+ * Widget controller for setting widget states
  */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
-  
+
 require_once dirname(dirname(__FILE__)) . '/model/WidgetSetter.php';
 
-
-$w = $_POST['wpdir'];
-$parse_uri = explode($w, $_SERVER['SCRIPT_FILENAME']);
-require_once($parse_uri[0] . 'wp-load.php');
 $wid = get_option('widgetid');
 $WidgetSetter = new WidgetSetter();
 $enablecon = 0;
 $disabledcon = 0;
-$widgets = (isset($_POST['widgetid'])) ? $_POST['widgetid'] : [] ;
-If (isset($_POST['quickOp'])) {
-    switch ($_POST['quickOp']) {
+$widgets = isset($_POST['widgetid']) ? sanitize_text_field(wp_unslash($_POST['widgetid'])) : '';
+
+if ( ! empty($_POST['quickOp']) ) {
+    $quickOp = sanitize_text_field(wp_unslash($_POST['quickOp']));
+
+    switch ($quickOp) {
         case 'enbwid':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setAllWidget($widgets, TRUE);
+            $WidgetSetter->setAllWidget($wid, true);
+            echo '<div class="notfi">All widgets enabled</div>';
             break;
         case 'diswid':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setAllWidget($widgets, FALSE);
+            $WidgetSetter->setAllWidget($wid, false);
+            echo '<div class="notfi">All widgets disabled</div>';
             break;
         case 'disDefault':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setByWidgetTypes($widgets, "Default", FALSE);
-            Update_option('defaultStatus',false);
-            echo '<div class="notfi">  All Default widgets disabled</div>';
+            $WidgetSetter->setAllWidget($wid, true);
+            $WidgetSetter->setByWidgetTypes($wid, "Default", false);
+            update_option('defaultStatus', false);
+            echo '<div class="notfi">Only Default widgets disabled</div>';
             break;
         case 'enbDefault':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setByWidgetTypes($widgets, "Default", TRUE);
-            Update_option('defaultStatus',true);
-            echo '<div class="notfi">  All Default widgets enabled</div>';
+            $WidgetSetter->setAllWidget($wid, false);
+            $WidgetSetter->setByWidgetTypes($wid, "Default", true);
+            update_option('defaultStatus', true);
+            echo '<div class="notfi">Only Default widgets enabled</div>';
             break;
         case 'enbCust':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setByWidgetTypes($widgets, "Custom", TRUE);
-            Update_option('custStatus',TRUE);
-            echo '<div class="notfi">  All Custom widgets enabled</div>';
+            $WidgetSetter->setAllWidget($wid, false);
+            $WidgetSetter->setByWidgetTypes($wid, "Custom", true);
+            update_option('custStatus', true);
+            echo '<div class="notfi">Only Custom widgets enabled</div>';
             break;
         case 'disCust':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setByWidgetTypes($widgets, "Custom", FALSE);
-            Update_option('custStatus',FALSE);
-            echo '<div class="notfi">  All Custom widgets disabled</div>';
+            $WidgetSetter->setAllWidget($wid, true);
+            $WidgetSetter->setByWidgetTypes($wid, "Custom", false);
+            update_option('custStatus', false);
+            echo '<div class="notfi">Only Custom widgets disabled</div>';
             break;
         case 'enbPlugin':
-            $widgets = get_option('widgetid');
-            $WidgetSetter->setByWidgetTypes($widgets, "Plugin", True);
-            Update_option('pluginStatus',true);
-            echo '<div class="notfi">  All Plugin widgets enabled</div>';
+            $WidgetSetter->setAllWidget($wid, false);
+            $WidgetSetter->setByWidgetTypes($wid, "Plugin", true);
+            update_option('pluginStatus', true);
+            echo '<div class="notfi">Only Plugin widgets enabled</div>';
             break;
         case 'disPlugin':
-            $widgets = get_option('widgetid');
-
-            $WidgetSetter->setByWidgetTypes($widgets, "Plugin", FALSE);
-            Update_option('pluginStatus',false);
-            echo '<div class="notfi">  All Plugin Widgets disabled</div>';
+            $WidgetSetter->setAllWidget($wid, true);
+            $WidgetSetter->setByWidgetTypes($wid, "Plugin", false);
+            update_option('pluginStatus', false);
+            echo '<div class="notfi">Only Plugin Widgets disabled</div>';
             break;
         case 'pick':
             return;
-            break;
         default:
             $WidgetSetter->status_count($wid, $enablecon, $disabledcon);
             break;
     }
 } else {
-
-    $wid = get_option('widgetid');
-    if (empty($widgets)) {
+    if (empty($widgets) || !is_array($wid) || !isset($wid[$widgets])) {
         return;
     }
-    $option = 0;
-    $data = $_POST;
-    if (isset($data[$widgets])) {
-        $option = $data[$widgets];
-        $wid[$widgets]['status'] = ($option == 'true') ? TRUE : FALSE;
 
+    if (isset($_POST[$widgets])) {
+        $option = sanitize_text_field(wp_unslash($_POST[$widgets]));
+        $wid[$widgets]['status'] = ($option === 'true');
     }
-    update_option('widgetid', $wid);
 
+    update_option('widgetid', $wid);
 }

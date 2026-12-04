@@ -148,3 +148,13 @@ function handle_upload_custom_widget() {
     // Always terminate WordPress AJAX handlers properly
     wp_die();
 }
+
+add_action('wp_ajax_wm_widget_action', 'wm_handle_widget_action');
+function wm_handle_widget_action() {
+    // Verify nonce & user permissions here!
+    if (!current_user_can('manage_options')) {
+        wp_die('Unauthorized');
+    }
+    require_once plugin_dir_path(__FILE__) . 'controllers/widgetAction_controller.php';
+    wp_die(); // Always terminate AJAX handlers properly in WP
+}

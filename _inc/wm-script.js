@@ -105,15 +105,14 @@ jQuery(document).ready(function ($) {
         }
     });
 
-    // Bulk settings form submit
+    // 1. Bulk settings form submit (Updated to use ajaxurl)
     var wmform = $('#settingsop');
     wmform.on('submit', function (ex) {
         ex.preventDefault();
-        var formdata = wmform.serialize();
-        var formurl = wmform.attr('action');
+        var formdata = wmform.serialize() + '&action=wm_widget_action';
         $.ajax({
             type: 'POST',
-            url: formurl,
+            url: ajaxurl,
             data: formdata,
             success: function (response) {
                 localStorage.setItem('notification', '<strong>' + response + '</strong>');
@@ -135,17 +134,22 @@ jQuery(document).ready(function ($) {
         }
     });
 
+    // 2. Individual widget toggle switch (Updated to use ajaxurl)
     $('.widget-wrap input:checkbox').click(function () {
         var name = $(this).attr('name');
         var status = $(this).is(':checked');
         var wpdir = $('[name="wpdir"]').val();
         var activeNumId = '#' + $(this).closest('.widget-panel').find('span[name="activeNum"]').attr('id');
-        var formData = { wpdir: wpdir, widgetid: name };
+        var formData = {
+            action: 'wm_widget_action',
+            wpdir: wpdir,
+            widgetid: name
+        };
         formData[name] = status;
 
         $.ajax({
             type: "POST",
-            url: pd.pluginUrl,
+            url: ajaxurl,
             data: formData,
             success: function () {
                 var n = parseInt($(activeNumId).html(), 10) || 0;
@@ -159,10 +163,10 @@ jQuery(document).ready(function ($) {
         });
     });
 
+    // 3. Panel header bulk toggle switch (Updated to use ajaxurl)
     $('.header.switch input:checkbox').click(function () {
         var type = $(this).attr('name');
         var status = $(this).is(':checked');
-        var formurl = wmform.attr('action');
         var action;
         var childDom = $(this).closest('.widget-panel').find(':checkbox');
         var activeNumId = '#' + $(this).closest('.widget-panel').find('span[name="activeNum"]').attr('id');
@@ -178,11 +182,15 @@ jQuery(document).ready(function ($) {
         }
 
         var wpdir = $('[name="wpdir"]').val();
-        var formData = { wpdir: wpdir, quickOp: action };
+        var formData = {
+            action: 'wm_widget_action',
+            wpdir: wpdir,
+            quickOp: action
+        };
 
         $.ajax({
             type: 'POST',
-            url: formurl,
+            url: ajaxurl,
             data: formData,
             success: function (response) {
                 localStorage.setItem('notification', '<strong>' + response + '</strong>');
