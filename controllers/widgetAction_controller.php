@@ -4,7 +4,9 @@
  * WidgetManager
   widget controller for the setting widgets state
  */
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
   
 require_once dirname(dirname(__FILE__)) . '/model/WidgetSetter.php';
 

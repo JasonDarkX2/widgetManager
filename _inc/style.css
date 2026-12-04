@@ -1,281 +1,148 @@
 /*
 Plugin Name: Wordpress Widget Manager
 Plugin URI: https://github.com/JasonDarkX2/Wordpress-WidgetManager
-Description:Simply a Wordpress Plugin dedicated to help easily manage custom and default Wordpress widgets
-Author:Jason Dark X2
+Description: Simply a Wordpress Plugin dedicated to help easily manage custom and default Wordpress widgets
+Author: Jason Dark X2
 version: 0.95
-Author URI:http://www.jasondarkx2.com/ 
-*/ 
-.ui-widget {
-    background-color:white;
-    -moz-border-radius: 0 0 8px 8px;
-    -webkit-border-radius: 0 0 8px 8px;
-    border-radius: 0 0 8px 8px; border-width: 0 8px 8px 8px;
+Author URI: http://www.jasondarkx2.com/ 
+*/
+
+/* =========================================
+   1. FLEXBOX GRID LAYOUT (Replaces PureCSS)
+   ========================================= */
+.wm-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 20px; /* Matches WP admin right margin */
 }
 
-.ui-widget-title {
-    width:100%;
-    background: red;
-    -moz-border-radius: 0 0 8px 8px;
-    -webkit-border-radius: 0 0 8px 8px;
-    border-radius: 0 0 8px 8px; border-width: 0 8px 8px 8px;
-}
-.ui-widget {
-    font-family: Verdana,Arial,sans-serif;
-    font-size: .8em;
+.wm-full-width {
+    width: 100%;
 }
 
-.ui-widget-content {
-    background: #F9F9F9;
-    border: 1px solid #90d93f;
-    color: #222222;
-}
-
-.ui-widget {
-    left: 0;
-    outline: 0 none;
-    padding: 0 !important;
-    position: absolute;
-    top: 0;
-}
-
-#success {
-    padding: 0;
-    margin: 0; 
-}
-
-.ui-widget .ui-widget-content {
-    background: none repeat scroll 0 0 transparent;
-    border: 0 none;
-    overflow: auto;
-    position: relative;
-    padding: 0 !important;
-}
-
-.ui-widget-header {
-    background: #b0de78;
-    border: 0;
-    color: #fff;
-    font-weight: normal;
-}
-
-.ui-widget .ui-widget-titlebar {
-    padding: 0.1em .5em;
-    position: relative;
-    font-size: 1em;
-}
-.ui-widget-overlay.custom-overlay
-{
-    background-color: black;
-    background-image: none;
-    opacity: 0.9;
-    z-index: 1040;    
-}
-button.ui-button.ui-widget.ui-state-default.ui-corner-all.ui-button-icon-only.ui-dialog-titlebar-close {
-    position: absolute;
-    margin-left: 97%;
-}
-.ui-widget .ui-widget-content{
-    overflow:hidden;
-}
-.notfi{
-    display:inline-block;
-    border-style: dotted;
-    border-color: rgba(0, 255, 1, 0.7);
-    width:67%;
-}
-.errorNotfi{
-    display:inline-block;
-    border-style: dotted;
-    border-color: rgba(255, 0, 1, 0.7);
-    width:67%;
-}
-#wpbody-content {
-    padding-bottom:0px;
-
-}
-
-#wpfooter{
-    bottom: inherit;
-}
-
-.switch-field {
-    font-family: "Lucida Grande", Tahoma, Verdana, sans-serif;
-    overflow: hidden;
-    display: block;
-    position: absolute;
-    bottom: 0;
-    left: 15%;
-}
-
-.switch-title {
-    margin-bottom: 6px;
-}
-
-.switch-field input {
-    display: none;
-}
-
-.switch-field label {
-    float: left;
-}
-
-.switch-field label {
-    display: inline-block;
-    width: 60px;
-    background-color: #e4e4e4;
-    color: rgba(0, 0, 0, 0.6);
-    font-size: 14px;
-    font-weight: normal;
+.centeredText {
     text-align: center;
-    text-shadow: none;
-    padding: 6px 14px;
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    -webkit-box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1);
-    -webkit-transition: all 0.1s ease-in-out;
-    -moz-transition:    all 0.1s ease-in-out;
-    -ms-transition:     all 0.1s ease-in-out;
-    -o-transition:      all 0.1s ease-in-out;
-    transition:         all 0.1s ease-in-out;
 }
 
-
-
-.switch-field label:first-of-type {
-    border-radius: 4px 0 0 4px;
+.wm-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
-.switch-field label:last-of-type {
-    border-radius: 0 4px 4px 0;
+/* Side-by-Side 3-Column Panel Row */
+.wm-panels-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap; /* Forces panels to stay side-by-side on desktop */
+    align-items: stretch;
+    gap: 15px;
+    width: 100%;
 }
 
-.widget-list{
-    text-align: center;
-
-
-    padding-bottom: 7px;
-    display:inline-block;
+.widget-panel {
+    flex: 1 1 0; /* Equal width across all 3 columns */
+    min-width: 0; /* Prevents long widget titles from forcing a wrap */
+    display: flex;
+    flex-direction: column;
+    border: solid 1px #ccc;
+    background-color: #fff;
+    margin-bottom: 15px;
+    box-sizing: border-box;
 }
-.widgets-items{
-    background-color: #DEDEDD;
 
-    /*width: 273px;*/
-    min-height: 120px;
-    /*float: left;*/
-    /*margin-right: 1px;*/
-    /*margin-left: 5px;*/
-    margin-bottom: 5px;
-    position: relative;
-    border-radius: 6px;
-    border: solid 1px;
+/* Stack into rows ONLY on smaller screens/tablets */
+@media (max-width: 960px) {
+    .wm-panels-grid {
+        flex-wrap: wrap;
+    }
+    .widget-panel {
+        flex: 1 1 100%;
+    }
 }
-.widgetwidget-wrap input[type=checkbox]{
-    position:absolute!important;
-    top:-20px!important;
-}
-/*.widgets-items:hover{
-    background-color: #A5DC86;
-    color:black;
-}*/
-.widget-panelHeader{
+
+.widget-panelHeader {
     background-color: #888888;
-    margin-bottom:9px;
-    margin-top:0px;
+    margin: 0 0 9px 0;
+    padding: 8px 10px;
     font-size: 18px;
-    font-color:white;
+    color: white;
     font-weight: bolder;
     text-align: center;
-border-bottom:solid 1px;
-}
-@media(min-width: 1200px) {
-    .m1{
-        width: 32%;
-    }
-}
-@media(max-width:1650px){
-    #widget-panel.pure-u-xl-1-3 {
-        width: 100%;
-    }
+    border-bottom: solid 1px #666;
 }
 
-
-/* The Modal (background) */
-.modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Sit on top */
-    left: 0;
-    top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgb(0,0,0); /* Fallback color */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-}
-
-/* Modal Content/Box */
-.modal-content {
-    background-color: #fefefe;
-    margin: 15% auto; /* 15% from the top and centered */
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%; /* Could be more or less, depending on screen size */
-}
-
-/* The Close Button */
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+.widget-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    padding: 0 10px 12px 10px;
+    text-align: center;
+    box-sizing: border-box;
 }
 
 .widget-wrap {
+    display: flex;
+    width: 100%;
+}
 
+.widgets-items {
+    background-color: #DEDEDD;
+    width: 100%;
+    min-height: 130px;
+    padding: 10px 10px 38px 10px; /* Room at bottom for toggle switch */
+    position: relative;
+    border-radius: 6px;
+    border: solid 1px #999;
+    box-sizing: border-box;
+    display: block;        
+    text-align: center;    
+}
+
+.widgets-items strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.widgets-items .widget-wrap.switch,
+.widgets-items .switch {
+    display: inline-block;
+    width: 60px;
+    height: 20px;
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%); /* Perfectly centers the 60px switch */
+    margin-left: 0;
+}
+
+.widgetwidget-wrap input[type=checkbox] {
+    position: absolute !important;
+    top: -20px !important;
+}
+
+/* =========================================
+   2. TOGGLE SWITCHES
+   ========================================= */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
     vertical-align: middle;
-    display: inline-block;
 }
 
-.bold{
-    font-weight: bold;
-}
- .ui-button{
-      display: inline-block;
-     width:100%;
-     height:100%;
- }
-
- #widget-panel{
-     display:inline-block;
-     border: solid 1px;
-     margin-bottom: 15px;
- }
-
-
-/* The switch - the box around the slider */
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-}
-
-/* Hide default HTML checkbox */
 .switch input {
     opacity: 0;
     width: 0;
     height: 0;
 }
 
-/* The slider */
 .slider {
     position: absolute;
     cursor: pointer;
@@ -300,67 +167,15 @@ border-bottom:solid 1px;
     transition: .4s;
 }
 
-input:checked + .slider {
-    background-color: #2196F3;
+.header.switch {
+    height: 20px;
 }
 
-input:focus + .slider {
-    box-shadow: 0 0 1px #2196F3;
-}
-
-input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
-    transform: translateX(26px);
-}
-
-/* The switch - the box around the slider */
-.switch {
-    position: relative;
-    display: inline-block;
-    width: 60px;
-    height: 34px;
-}
-
-/* Hide default HTML checkbox */
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-/* The slider */
-.slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
+.header.slider:before {
+    height: 20px;
     bottom: 0;
-    background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
 }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
-    background-color: white;
-    -webkit-transition: .4s;
-    transition: .4s;
-}
-.header.switch{
-  height:20px;
-}
-
-.header.slider:before{
-    height:20px;
-    bottom:0;
-}
 input:checked + .slider {
     background-color: #2196F3;
 }
@@ -382,57 +197,218 @@ input:checked + .slider:before {
 .slider.round:before {
     border-radius: 50%;
 }
-.widgets-items .switch{
-    height:20px;
+
+.widgets-items .switch {
+    height: 20px;
     position: absolute;
-    bottom:0;
-    margin-left:-30px;
+    bottom: 4px;
+    left: 50%;
+    margin-left: -30px;
 }
-.widgets-items.slider:before{
-    height: 3px;
-    bottom: 0;
-}
-.widgets-items .slider:before{
-    height:18px;
-    width:16px;
+
+.widgets-items .slider:before {
+    height: 18px;
+    width: 16px;
     bottom: 1px;
 }
 
-.widgets-items label{
-    /*width:100%;
-    height:60px;*/
-
+.widgets-items input {
+    display: none;
 }
-.widgets-items input{
-    display:none;
-}
-.widgets-items  label span{
-    text-align:center;
-    padding:3px 0px;
-    display:block;
 
-
+.widgets-items label span {
+    text-align: center;
+    padding: 3px 0px;
+    display: block;
 }
-.widgets-items input:checked + .slider:before{left:14px;}
+
+.widgets-items input:checked + .slider:before {
+    left: 14px;
+}
+
 .widgets-items input:checked + span {
     background-color: #A5DC86;
-    /*-webkit-box-shadow: none;
-    box-shadow: none;
-    height: 55px;
-    border-radius: 6px;
-    font-weight: bold;*/
 }
+
 a.deleteWid {
     position: absolute;
+    bottom: 4px;
+    right: 8px;
+}
+
+/* =========================================
+   3. JQUERY UI DIALOG & NOTIFICATIONS
+   ========================================= */
+.ui-widget {
+    background-color: white;
+    border-radius: 0 0 8px 8px;
+    border-width: 0 8px 8px 8px;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: .8em;
+    left: 0;
+    outline: 0 none;
+    padding: 0 !important;
+    position: absolute;
+    top: 0;
+}
+
+.ui-widget-title {
+    width: 100%;
+    background: red;
+    border-radius: 0 0 8px 8px;
+    border-width: 0 8px 8px 8px;
+}
+
+.ui-widget-content {
+    background: #F9F9F9;
+    border: 1px solid #90d93f;
+    color: #222222;
+}
+
+.ui-widget .ui-widget-content {
+    background: none repeat scroll 0 0 transparent;
+    border: 0 none;
+    overflow: hidden;
+    position: relative;
+    padding: 0 !important;
+}
+
+.ui-widget-header {
+    background: #b0de78;
+    border: 0;
+    color: #fff;
+    font-weight: normal;
+}
+
+.ui-widget .ui-widget-titlebar {
+    padding: 0.1em .5em;
+    position: relative;
+    font-size: 1em;
+}
+
+.ui-widget-overlay.custom-overlay {
+    background-color: black;
+    background-image: none;
+    opacity: 0.9;
+    z-index: 1040;
+}
+
+button.ui-button.ui-widget.ui-state-default.ui-corner-all.ui-button-icon-only.ui-dialog-titlebar-close {
+    position: absolute;
+    margin-left: 97%;
+}
+
+.ui-button {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+}
+
+#success {
+    padding: 0;
+    margin: 0;
+}
+
+.notfi {
+    display: inline-block;
+    border-style: dotted;
+    border-color: rgba(0, 255, 1, 0.7);
+    width: 67%;
+}
+
+.errorNotfi {
+    display: inline-block;
+    border-style: dotted;
+    border-color: rgba(255, 0, 1, 0.7);
+    width: 67%;
+}
+
+#wpbody-content {
+    padding-bottom: 0px;
+}
+
+#wpfooter {
+    bottom: inherit;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+/* =========================================
+   4. MODAL & SWITCH FIELD
+   ========================================= */
+.switch-field {
+    font-family: "Lucida Grande", Tahoma, Verdana, sans-serif;
+    overflow: hidden;
+    display: block;
+    position: absolute;
     bottom: 0;
-    margin-left: 45px;
-}
-#addWidget{
-    min-height: auto;
+    left: 15%;
 }
 
- .centeredText{
-     text-align: center;
- }
+.switch-title {
+    margin-bottom: 6px;
+}
 
- 
+.switch-field input {
+    display: none;
+}
+
+.switch-field label {
+    float: left;
+    display: inline-block;
+    width: 60px;
+    background-color: #e4e4e4;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    font-weight: normal;
+    text-align: center;
+    text-shadow: none;
+    padding: 6px 14px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.1s ease-in-out;
+}
+
+.switch-field label:first-of-type {
+    border-radius: 4px 0 0 4px;
+}
+
+.switch-field label:last-of-type {
+    border-radius: 0 4px 4px 0;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}

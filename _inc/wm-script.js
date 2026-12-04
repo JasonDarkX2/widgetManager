@@ -107,11 +107,10 @@ jQuery(document).ready(function ($) {
 
     // Bulk settings form submit
     var wmform = $('#settingsop');
-    wmform.submit(function (ex) {
+    wmform.on('submit', function (ex) {
         ex.preventDefault();
         var formdata = wmform.serialize();
         var formurl = wmform.attr('action');
-
         $.ajax({
             type: 'POST',
             url: formurl,
@@ -120,7 +119,8 @@ jQuery(document).ready(function ($) {
                 localStorage.setItem('notification', '<strong>' + response + '</strong>');
                 window.location.href = window.location.pathname + window.location.search;
             },
-            error: function () {
+            error: function (xhr) {
+                console.log(xhr.responseText);
                 alert('Action failed.');
             }
         });
@@ -139,7 +139,7 @@ jQuery(document).ready(function ($) {
         var name = $(this).attr('name');
         var status = $(this).is(':checked');
         var wpdir = $('[name="wpdir"]').val();
-        var activeNumId = '#' + $(this).closest('#widget-panel').find('span[name="activeNum"]').attr('id');
+        var activeNumId = '#' + $(this).closest('.widget-panel').find('span[name="activeNum"]').attr('id');
         var formData = { wpdir: wpdir, widgetid: name };
         formData[name] = status;
 
@@ -164,8 +164,8 @@ jQuery(document).ready(function ($) {
         var status = $(this).is(':checked');
         var formurl = wmform.attr('action');
         var action;
-        var childDom = $(this).closest('#widget-panel').find(':checkbox');
-        var activeNumId = '#' + $(this).closest('#widget-panel').find('span[name="activeNum"]').attr('id');
+        var childDom = $(this).closest('.widget-panel').find(':checkbox');
+        var activeNumId = '#' + $(this).closest('.widget-panel').find('span[name="activeNum"]').attr('id');
 
         if (status === true) {
             action = "enb" + type;
@@ -231,52 +231,11 @@ jQuery(document).ready(function ($) {
         });
     }
 
+    // Open Custom Directory Dialog
     $(document).on('click', '#customWidgetDir', function (e) {
         e.preventDefault();
         if ($customDirForm.length) {
             $customDirForm.dialog('open');
-        }
-    });
-
-    // Debug JS scripts (keep your existing debug handlers below)
-    $('#debug').click(function (e) {
-        e.preventDefault();
-        if ($('#debugSection').is(':visible') == false) {
-            $('#debugSection').show();
-            $('#debug').html('Hide Debug Options');
-        } else {
-            $('#debugSection').hide();
-            $('#debug').html('Show Debug Options');
-        }
-    });
-
-    $('#wlist').click(function (e) {
-        e.preventDefault();
-        if ($('#widgetList').is(':visible') == false) {
-            $('#widgetList').show();
-            $('#customw').hide();
-            $('#rWidgetList').hide();
-            $('#wlist').html('Hide Widget List');
-            $('#rwList').html('Show Registered Widget');
-            $('#custlist').html('Show Custom Widget List');
-        } else {
-            $('#widgetList').hide();
-            $('#wlist').html('Show Widget List');
-        }
-    });
-
-    $('#rwList').click(function (e) {
-        e.preventDefault();
-        if ($('#rWidgetList').is(':visible') == false) {
-            $('#rWidgetList').show();
-            $('#widgetList').hide();
-            $('#customw').hide();
-            $('#rwList').html('Hide Registered Widget');
-            $('#wlist').html('Show Widget List');
-            $('#custlist').html('Show Custom Widget List');
-        } else {
-            $('#rWidgetList').hide();
-            $('#rwList').html('Show Registered Widget');
         }
     });
 

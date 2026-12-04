@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 
 require_once  plugin_dir_path(dirname(__FILE__)).'model/theWidget.php';
 class WidgetRetriever{
@@ -50,7 +52,7 @@ function display_widget($widgets, $type) {
         foreach ($widgets as $widget) {
             ?>
 
-            <div class=" pure-u-xl-8-24 m1  pure-u-sm-1 pure-u-1 widgets-items">
+            <div class="widgets-items">
                 <strong><?php echo $widget['name'];?></strong>
                 <br/>
                 <?php echo $widget['Description']; ?>
