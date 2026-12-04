@@ -105,7 +105,7 @@ jQuery(document).ready(function ($) {
         }
     });
 
-    // 1. Bulk settings form submit (Updated to use ajaxurl)
+    // 1. Bulk settings form submit
     var wmform = $('#settingsop');
     wmform.on('submit', function (ex) {
         ex.preventDefault();
@@ -125,16 +125,9 @@ jQuery(document).ready(function ($) {
         });
     });
 
-    $("#cdwd").change(function () {
-        if ($('#widgetdir').is(':disabled')) {
-            $('#widgetdir').prop('disabled', false);
-        } else {
-            $('#widgetdir').prop('disabled', true);
-            $('#widgetdir').val(defaults.defaultDir);
-        }
-    });
+    
 
-    // 2. Individual widget toggle switch (Updated to use ajaxurl)
+    // 2. Individual widget toggle switch
     $('.widget-wrap input:checkbox').click(function () {
         var name = $(this).attr('name');
         var status = $(this).is(':checked');
@@ -163,7 +156,7 @@ jQuery(document).ready(function ($) {
         });
     });
 
-    // 3. Panel header bulk toggle switch (Updated to use ajaxurl)
+    // 3. Panel header bulk toggle switch
     $('.header.switch input:checkbox').click(function () {
         var type = $(this).attr('name');
         var status = $(this).is(':checked');
@@ -201,6 +194,17 @@ jQuery(document).ready(function ($) {
             }
         });
     });
+// disable change widget directory option
+ $("#cdwd").change(function () {
+        if ($('#widgetdir').is(':disabled')) {
+            $('#widgetdir').prop('disabled', false);
+        } else {
+            $('#widgetdir').prop('disabled', true);
+            $('#widgetdir').val(defaults.defaultDir);
+        }
+    });
+
+
 
     // Initialize Custom Directory Dialog ONCE on load
     var $customDirForm = $("#customDirForm");
@@ -219,15 +223,24 @@ jQuery(document).ready(function ($) {
             position: { my: 'center', at: 'center' },
             buttons: {
                 "Change": function () {
+                    var dirValue = $('#widgetdir').val();
+                    var moveWidgets = $('#moveWidgets').is(':checked') ? 1 : 0;
+
                     $.ajax({
                         type: "POST",
-                        url: $customDirForm.attr("action"),
-                        data: $customDirForm.serialize(),
+                        url: ajaxurl,
+                        data: {
+                            action: 'wm_widget_action',
+                            changeDir: 1,
+                            widgetdir: dirValue,
+                            moveWidgets: moveWidgets
+                        },
                         success: function (response) {
                             localStorage.setItem('notification', '<strong>' + response + '</strong>');
                             window.location.href = window.location.pathname + window.location.search;
                         },
-                        error: function () {
+                        error: function (xhr) {
+                            console.log(xhr.responseText);
                             alert('Failed to update directory.');
                         }
                     });

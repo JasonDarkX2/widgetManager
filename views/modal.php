@@ -15,7 +15,12 @@
         <?php endif; ?>
         <br/>
         <input type='hidden' name='preset[]' value='cdwd' id='preset'>
-        <input type="checkbox" name="cdwd" id="cdwd"  value="true"  <?php checked(get_option('preset-cdwd'), 1); ?>/>Use default Custom Widget Directory.
+        <input type="checkbox" name="cdwd" id="cdwd"  value="true"  
+        <?php checked(get_option('preset-cdwd'), 1); ?>/>Use default Custom Widget Directory.
+    <br/><label for="moveWidgets">
+        <input type="checkbox" id="moveWidgets" name="moveWidgets" value="1" checked />
+        Move existing custom widgets to the new directory and delete the old folder (if not default)
+    </label>
         <input type="hidden" id="wpdir" name="wpdir" value="<?php echo basename(content_url()); ?>" />
         <p>
     </form>

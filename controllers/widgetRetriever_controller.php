@@ -44,7 +44,7 @@ function get_widgets_type($widgets, $types, $display=FALSE) {
 function display_widget($widgets, $type) {
     if (count($widgets) == 0) {
         ?>
-        <div class="pure-u-1">
+        <div class="centeredText">
             No&nbsp;<?php echo $type; ?>&nbsp;widgets found
         </div>
         <?php
